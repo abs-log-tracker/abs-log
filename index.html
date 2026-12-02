@@ -779,10 +779,10 @@
       waist: [
         {
           id: "bm_waist_pt",
-          name: "🩺 【理学療法士監修】初心者向け！体幹を鍛えるトレーニング6種目（5分）",
-          videoId: "Ez902zKfK-w",
-          target: "体幹・インナーマッスル・腰に優しいフォーム",
-          comment: "理学療法士監修でフォームや腰への負担に配慮しつつ、6種目で体幹・インナーマッスルを鍛えられる5分動画です。"
+          name: "🩺 【理学療法士監修】くびれ作る体幹トレ術（姿勢改善のかとちゃんねる）",
+          videoId: "TjxrdCuAl_c",
+          target: "くびれ・体幹・骨盤周りの姿勢バランス",
+          comment: "理学療法士監修で骨盤や姿勢を整えながら、くびれや体幹周りにアプローチする動画です。"
         },
         {
           id: "bm_waist_1",
@@ -1029,7 +1029,7 @@
     }
 
     function getActiveCourses() {
-      const saved = localStorage.getItem('custom_courses_data_v46');
+      const saved = localStorage.getItem('custom_courses_data_v47');
       if (saved) {
         try {
           const parsed = JSON.parse(saved);
@@ -1040,6 +1040,7 @@
     }
 
     function resetCustomVideos() {
+      localStorage.removeItem('custom_courses_data_v47');
       localStorage.removeItem('custom_courses_data_v46');
       localStorage.removeItem('custom_courses_data_v45');
       localStorage.removeItem('custom_courses_data_v44');
@@ -1987,7 +1988,7 @@
           if(n && v) { c.name = n.value; c.videoId = v.value.trim(); }
         });
       });
-      localStorage.setItem('custom_courses_data_v46', JSON.stringify(courses));
+      localStorage.setItem('custom_courses_data_v47', JSON.stringify(courses));
       alert("設定を保存しました！"); closeVideoModal(); populateCourseOptions();
     }
 
