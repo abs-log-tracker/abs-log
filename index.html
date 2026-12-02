@@ -474,8 +474,7 @@
 
   <div class="card" id="sec-meal">
     <div class="card-title">
-      <span>📅 今週の旬バランスごはん</span>
-      <span id="weekPatternLabel" style="font-size: 0.7rem; color: #38bdf8; text-align: right; max-width: 55%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"></span>
+      <span>📅 今週の旬ごはん</span>
     </div>
 
     <div class="season-banner" id="seasonBanner"></div>
@@ -746,9 +745,9 @@
       ],
       night: [
         { id: "n_A", name: "⚡ 夜A：MELOS プランク耐久6種類（3分半）", videoId: "AItB3Gcu38I", type: "power", targetMuscle: "お腹周り・部位別プランク", comment: "🔥 6種類の異なるプランクで腹筋を部位ごとに追い込む短時間集中コース" },
-        { id: "n_KINNIKUN", name: "🔥 夜B：MELOS 地獄のひねり腹筋（1分・横っ腹）", videoId: "KkaDl9da_8k", type: "power", targetMuscle: "横っ腹・腹斜筋・腹筋全体", comment: "⚡ 1分間ぶっ通しでひねり系種目をこなす、横っ腹＆時短集中コース" },
+        { id: "n_PT_CORE", name: "🩺 夜B：【理学療法士監修】初心者向け・体幹トレーニング6種目（5分）", videoId: "Ez902zKfK-w", type: "agi", targetMuscle: "体幹・インナーマッスル・腰負担軽減", comment: "💡 理学療法士監修で腰や反り腰に配慮しながら体幹・インナーマッスルを6種目で整える5分コース" },
         { id: "n_BULGARIAN", name: "🍑 夜C：【なかやまきんに君】全身10種目10分トレーニング", videoId: "dXQ7xgqqX44", type: "stamina", targetMuscle: "全身の引き締め・有酸素", comment: "🏋️ 全身をバランスよく動かして引き締める10分ルーティン" },
-        { id: "n_BACK", name: "🦅 夜D：【6分】下腹キープ＆腹筋ストレッチ", videoId: "VboGgLR4l7A", type: "agi", targetMuscle: "下腹・腹直筋・ストレッチ", comment: "✨ 寝たまま足を上げて下腹を意識しつつ、夜のリラックスストレッチで締める" },
+        { id: "n_PT_STRETCH", name: "🌿 夜D：【理学療法士監修】体幹ストレッチ・リセット", videoId: "W8021bmj-_U", type: "agi", targetMuscle: "体幹・脇腹・背中・リラックス", comment: "✨ 理学療法士監修の体幹ストレッチで背中や脇腹を伸ばし、一日の疲れをリセット" },
         { id: "n_REST", name: "🌙 【夜の休息日】", videoId: "", type: "rest", targetMuscle: "疲労回復", comment: "🛀 リセット（湯船に浸かってしっかり疲労回復しましょう）" }
       ]
     };
@@ -763,6 +762,13 @@
           comment: "短時間で下腹や脇腹までまとめて刺激できる構成。スキマ時間にサクッと取り入れやすい動画です。"
         },
         {
+          id: "bm_lowerabs_pt",
+          name: "🩺 【理学療法士監修】腹筋運動なし・下腹＆骨盤ケアエクササイズ",
+          videoId: "eIX9_dt3ryk",
+          target: "下腹・骨盤の傾き・姿勢由来のぽっこりお腹ケア",
+          comment: "理学療法士の視点から骨盤や姿勢を整え、キツい上体起こしをせずに下腹周りにアプローチする動画です。"
+        },
+        {
           id: "bm_lowerabs_2",
           name: "⚡ 【初心者でも腹筋割れる】毎日3分だけの腹筋トレーニング",
           videoId: "Hi3H66lWSnE",
@@ -771,6 +777,13 @@
         }
       ],
       waist: [
+        {
+          id: "bm_waist_pt",
+          name: "🩺 【理学療法士監修】初心者向け！体幹を鍛えるトレーニング6種目（5分）",
+          videoId: "Ez902zKfK-w",
+          target: "体幹・インナーマッスル・腰に優しいフォーム",
+          comment: "理学療法士監修でフォームや腰への負担に配慮しつつ、6種目で体幹・インナーマッスルを鍛えられる5分動画です。"
+        },
         {
           id: "bm_waist_1",
           name: "⚡ 【5分腹筋】インナーマッスルからお腹を引き締める（5分）",
@@ -803,6 +816,13 @@
         }
       ],
       posture: [
+        {
+          id: "bm_posture_pt",
+          name: "🩺 【理学療法士監修】体幹ストレッチ・背中＆姿勢リセット",
+          videoId: "W8021bmj-_U",
+          target: "体幹・背中・脇腹・姿勢リセット",
+          comment: "理学療法士監修の体幹ストレッチで、固まりやすい背中・脇腹・体幹をじんわり整えるケア動画です。"
+        },
         {
           id: "bm_posture_1",
           name: "🧍 ガチガチ背中と肩幅は肩甲骨が原因！1回で姿勢が変わるトレ（6分）",
@@ -1009,7 +1029,7 @@
     }
 
     function getActiveCourses() {
-      const saved = localStorage.getItem('custom_courses_data_v45');
+      const saved = localStorage.getItem('custom_courses_data_v46');
       if (saved) {
         try {
           const parsed = JSON.parse(saved);
@@ -1020,6 +1040,7 @@
     }
 
     function resetCustomVideos() {
+      localStorage.removeItem('custom_courses_data_v46');
       localStorage.removeItem('custom_courses_data_v45');
       localStorage.removeItem('custom_courses_data_v44');
       alert("動画を初期設定に戻しました！");
@@ -1485,7 +1506,7 @@
         { day: "金", fullDay: "金曜日", main: friPool[0].name, ...friPool[0] }
       ];
 
-      return { title: "⚖️ 旬反映・麺不連続・毎日サラダ献立", season: season, menu: weekMenus };
+      return { title: "今週の旬ごはん", season: season, menu: weekMenus };
     }
 
     const leftoverRecipeTemplates = [
@@ -1655,7 +1676,6 @@
       grid.innerHTML = '';
       const todayIdx = getSatStartDayIndex();
       const activeMenuObj = getActiveWeeklyMenu();
-      document.getElementById('weekPatternLabel').innerText = activeMenuObj.title;
 
       const banner = document.getElementById('seasonBanner');
       if (banner && activeMenuObj.season) {
@@ -1967,7 +1987,7 @@
           if(n && v) { c.name = n.value; c.videoId = v.value.trim(); }
         });
       });
-      localStorage.setItem('custom_courses_data_v45', JSON.stringify(courses));
+      localStorage.setItem('custom_courses_data_v46', JSON.stringify(courses));
       alert("設定を保存しました！"); closeVideoModal(); populateCourseOptions();
     }
 
